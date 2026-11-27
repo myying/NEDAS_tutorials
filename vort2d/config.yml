@@ -6,11 +6,13 @@ io_mode: offline
 
 job_submit:
   host: local
-  ppn: 8
+  ppn: 4
   parallel_mode: mpi
 
-nproc: 1
-nproc_util: 8
+# processes for the forecasts (members in parallel) and the analysis; most laptops have 4 cores.
+# The notebook's interactive analysis cells run in its own process and set nproc=1 themselves.
+nproc: 4
+nproc_util: 4
 
 nens: 16
 run_forecast: True
